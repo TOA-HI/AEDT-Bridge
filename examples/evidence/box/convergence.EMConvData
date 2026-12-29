@@ -1,0 +1,14 @@
+$begin 'EMConvergenceData'
+IsConverged=true
+$begin 'QuantityValues'
+PassNo=1
+$end 'QuantityValues'
+$begin 'QuantityValues'
+PassNo=2
+MaxDeltaFreq(0.1, 0)
+$end 'QuantityValues'
+$begin 'QuantityValues'
+PassNo=3
+MaxDeltaFreq(0.1, 0)
+$end 'QuantityValues'
+$end 'EMConvergenceData'

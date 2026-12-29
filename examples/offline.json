@@ -1,0 +1,11 @@
+{
+  "version": 1, "project": "Synthetic.aedt",
+  "steps": [
+    {"id":"box", "design":"Cavity", "setup":"Adaptive", "adapter":"hfss_eigenmode",
+     "options":{"modes":1, "max_delta_pct":0.2, "consecutive":2}},
+    {"id":"capacitor", "design":"Extract", "setup":"Static", "adapter":"q3d_capacitance",
+     "options":{"frequency_hz":1000000000, "net_count":2, "nets":["A","B"]}},
+    {"id":"response", "design":"Antenna", "setup":"Sweep", "adapter":"report_csv",
+     "options":{"report":"S11", "numeric_columns":["GHz","dB"], "min_rows":2}}
+  ]
+}

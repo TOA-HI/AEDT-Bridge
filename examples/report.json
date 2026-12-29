@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "project": "Example.aedt",
+  "variables": {"Design1": {"guide_length": "80mm"}},
+  "steps": [
+    {
+      "id": "sweep", "design": "Design1", "setup": "Setup1",
+      "adapter": "report_csv",
+      "options": {"report": "Return Loss", "numeric_columns": ["Freq [GHz]", "dB(S(1,1)) []"], "min_rows": 3}
+    }
+  ]
+}

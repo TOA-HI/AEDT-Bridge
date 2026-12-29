@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aedt-bridge"
+version = "0.6.0rc2"
+description = "Run, monitor and verify headless Ansys Electronics Desktop jobs from Python or the command line"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+dependencies = []
+keywords = ["ansys", "aedt", "hfss", "q3d", "simulation", "agent-skills"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: Science/Research",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
+]
+
+[project.urls]
+Repository = "https://github.com/TOA-HI/AEDT-Bridge"
+Documentation = "https://github.com/TOA-HI/AEDT-Bridge/blob/main/docs/usage.md"
+Issues = "https://github.com/TOA-HI/AEDT-Bridge/issues"
+Changelog = "https://github.com/TOA-HI/AEDT-Bridge/blob/main/CHANGELOG.md"
+
+[project.optional-dependencies]
+monitor = ["psutil>=5.9"]
+pyaedt = ["pyaedt>=1.12,<2", "psutil>=5.9"]
+
+[project.scripts]
+aedt-bridge = "aedt_bridge.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+aedt_bridge = ["job.schema.json"]
+
+[tool.setuptools.data-files]
+"share/aedt-bridge/skills/aedt-bridge" = ["skills/aedt-bridge/SKILL.md"]
+"share/aedt-bridge/skills/aedt-bridge/references" = [
+    "skills/aedt-bridge/references/edits.md",
+    "skills/aedt-bridge/references/jobs.md",
+    "skills/aedt-bridge/references/recovery.md",
+    "skills/aedt-bridge/references/scripts.md",
+    "skills/aedt-bridge/references/supervision.md",
+    "skills/aedt-bridge/references/wakeup.md",
+]
+"share/aedt-bridge/examples" = [
+    "examples/README.md",
+    "examples/box_mesh.json",
+    "examples/cavity.json",
+    "examples/inspect.json",
+    "examples/offline.json",
+    "examples/pyaedt_cavity.py",
+    "examples/q3d.json",
+    "examples/report.json",
+]
+"share/aedt-bridge/examples/evidence/box" = [
+    "examples/evidence/box/convergence.EMConvData",
+    "examples/evidence/box/native.csv",
+    "examples/evidence/box/native.eig",
+]
+"share/aedt-bridge/examples/evidence/capacitor" = ["examples/evidence/capacitor/matrix.csv"]
+"share/aedt-bridge/examples/evidence/response" = ["examples/evidence/response/report.csv"]

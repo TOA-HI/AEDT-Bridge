@@ -1,0 +1,10 @@
+{
+  "version": 1, "project": "Synthetic.aedt",
+  "steps": [
+    {
+      "id": "capacitor", "design": "Extract", "setup": "Static",
+      "adapter": "q3d_capacitance",
+      "options": {"frequency_hz": 1000000000, "net_count": 2, "nets": ["A", "B"]}
+    }
+  ]
+}

@@ -1,0 +1,368 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AEDT Bridge built-in job v1",
+  "description": "Use plan for semantic validation, dependency ordering and duplicate checks.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "project": {
+      "type": "string",
+      "pattern": "\\.[aA][eE][dD][tT]$"
+    },
+    "timeout_s": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 604800,
+      "default": 7200
+    },
+    "license_retries": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 3,
+      "default": 0
+    },
+    "variables": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "minProperties": 1,
+        "additionalProperties": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "steps": {
+      "type": "array",
+      "maxItems": 500,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_-]{0,62}$"
+          },
+          "design": {
+            "type": "string",
+            "minLength": 1
+          },
+          "setup": {
+            "type": "string",
+            "minLength": 1
+          },
+          "after": {
+            "type": "array",
+            "minItems": 0,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_-]{0,62}$"
+            }
+          },
+          "adapter": {
+            "enum": [
+              "generic",
+              "report_csv",
+              "hfss_eigenmode",
+              "q3d_capacitance"
+            ],
+            "default": "generic"
+          },
+          "options": {
+            "type": "object"
+          }
+        },
+        "required": [
+          "id",
+          "design",
+          "setup"
+        ],
+        "oneOf": [
+          {
+            "properties": {
+              "adapter": {
+                "const": "generic"
+              },
+              "options": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {},
+                "required": []
+              }
+            },
+            "required": []
+          },
+          {
+            "properties": {
+              "adapter": {
+                "const": "report_csv"
+              },
+              "options": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "report": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "numeric_columns": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "min_rows": {
+                    "type": "integer",
+                    "minimum": 1
+                  }
+                },
+                "required": [
+                  "report",
+                  "numeric_columns"
+                ]
+              }
+            },
+            "required": [
+              "adapter",
+              "options"
+            ]
+          },
+          {
+            "properties": {
+              "adapter": {
+                "const": "hfss_eigenmode"
+              },
+              "options": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "modes": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "consecutive": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "max_delta_pct": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "min_passes": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "mesh_from": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9_-]{0,62}$"
+                  },
+                  "reference_ghz": {
+                    "type": "array",
+                    "items": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "minItems": 1
+                  },
+                  "max_error_pct": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "modes",
+                  "consecutive",
+                  "max_delta_pct"
+                ],
+                "dependentRequired": {
+                  "reference_ghz": [
+                    "max_error_pct"
+                  ],
+                  "max_error_pct": [
+                    "reference_ghz"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "adapter",
+              "options"
+            ]
+          },
+          {
+            "properties": {
+              "adapter": {
+                "const": "q3d_capacitance"
+              },
+              "options": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "frequency_hz": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  },
+                  "net_count": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "nets": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "symmetry_atol_ff": {
+                    "type": "number",
+                    "exclusiveMinimum": 0
+                  }
+                },
+                "required": [
+                  "frequency_hz",
+                  "net_count"
+                ]
+              }
+            },
+            "required": [
+              "adapter",
+              "options"
+            ]
+          }
+        ]
+      }
+    },
+    "edits": {
+      "type": "array",
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "replace_wall"
+              },
+              "design": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "from": {
+                "enum": [
+                  "Perfect E",
+                  "Perfect H"
+                ]
+              },
+              "to": {
+                "enum": [
+                  "Perfect E",
+                  "Perfect H"
+                ]
+              },
+              "faces": {
+                "type": "array",
+                "items": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "minItems": 1,
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "op",
+              "design",
+              "name",
+              "from",
+              "to",
+              "faces"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "op": {
+                "const": "create_eigenmode"
+              },
+              "design": {
+                "type": "string",
+                "minLength": 1
+              },
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "min_ghz": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "modes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "max_delta_pct": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "min_passes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "max_passes": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "consecutive": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "refine_pct": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 100
+              },
+              "basis_order": {
+                "enum": [
+                  1,
+                  2
+                ]
+              }
+            },
+            "required": [
+              "op",
+              "design",
+              "name",
+              "min_ghz",
+              "modes",
+              "max_delta_pct",
+              "min_passes",
+              "max_passes",
+              "consecutive",
+              "refine_pct",
+              "basis_order"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "project",
+    "steps"
+  ]
+}

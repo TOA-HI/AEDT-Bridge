@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "project": "Cavity.aedt",
+  "timeout_s": 300,
+  "steps": [
+    {
+      "id": "cavity",
+      "design": "VacuumBox",
+      "setup": "Resonances",
+      "adapter": "hfss_eigenmode",
+      "options": {
+        "modes": 2,
+        "max_delta_pct": 0.03,
+        "consecutive": 2,
+        "min_passes": 4,
+        "reference_ghz": [
+          6.245676208333334,
+          9.007642327636537
+        ],
+        "max_error_pct": 0.1
+      }
+    }
+  ]
+}
