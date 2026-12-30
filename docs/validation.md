@@ -4,12 +4,13 @@ Start with the offline examples to check the CLI and result readers. Then test t
 
 ## Reproduce the offline checks
 
-From a checkout with AEDT Bridge installed, run the following commands. The examples use synthetic files and require no solver license or model provider.
+From a checkout with AEDT Bridge installed, run the following commands. The examples generate synthetic inputs in a new directory. They require no solver license or model provider.
 
 ```sh
 python -m unittest discover -s tests -v
-aedt-bridge verify examples/offline.json examples/evidence
-aedt-bridge verify examples/q3d.json examples/evidence
+python examples/make_demo.py scratch/verify
+aedt-bridge verify examples/offline.json scratch/verify/evidence
+aedt-bridge verify examples/q3d.json scratch/verify/evidence
 aedt-bridge plan examples/box_mesh.json
 ```
 

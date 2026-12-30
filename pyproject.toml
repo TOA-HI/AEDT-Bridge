@@ -58,15 +58,9 @@ aedt_bridge = ["job.schema.json"]
     "examples/box_mesh.json",
     "examples/cavity.json",
     "examples/inspect.json",
+    "examples/make_demo.py",
     "examples/offline.json",
     "examples/pyaedt_cavity.py",
     "examples/q3d.json",
     "examples/report.json",
 ]
-"share/aedt-bridge/examples/evidence/box" = [
-    "examples/evidence/box/convergence.EMConvData",
-    "examples/evidence/box/native.csv",
-    "examples/evidence/box/native.eig",
-]
-"share/aedt-bridge/examples/evidence/capacitor" = ["examples/evidence/capacitor/matrix.csv"]
-"share/aedt-bridge/examples/evidence/response" = ["examples/evidence/response/report.csv"]

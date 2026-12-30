@@ -10,7 +10,10 @@ from unittest.mock import patch
 from aedt_bridge.cli import main
 from aedt_bridge import BridgeError
 
-EX = Path(__file__).resolve().parents[1] / "examples"
+if __package__:
+    from .offline_sample import EX
+else:
+    from offline_sample import EX
 
 
 class TestCLI(unittest.TestCase):

@@ -60,8 +60,10 @@ scratch/
 *.profile
 *.EMConvData
 *.eig
-!examples/evidence/box/convergence.EMConvData
-!examples/evidence/box/native.eig
+*.csv
+examples/evidence/
+validation/
+artifacts/
 **/processes/
 **/final.json
 **/final.md

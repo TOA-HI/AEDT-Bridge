@@ -22,7 +22,10 @@ from aedt_bridge.wakeup import (
 )
 
 
-EX = Path(__file__).resolve().parents[1] / "examples"
+if __package__:
+    from .offline_sample import EX
+else:
+    from offline_sample import EX
 SCRIPT = r"""
 import os
 from pathlib import Path

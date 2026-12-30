@@ -10,7 +10,10 @@ from aedt_bridge import BridgeError, Job, diagnose, load_job, plan, verify
 from aedt_bridge.adapters.eigenmode import export
 from aedt_bridge.embedded import _edit, render, snapshot
 
-EX = Path(__file__).resolve().parents[1] / "examples"
+if __package__:
+    from .offline_sample import EX
+else:
+    from offline_sample import EX
 
 
 class TestSignals(unittest.TestCase):

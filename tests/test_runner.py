@@ -12,7 +12,10 @@ from aedt_bridge import BridgeError, Job, Step, execute, load_job, verify
 from aedt_bridge.process import launch
 from aedt_bridge.adapters import Adapter, register
 
-EX = Path(__file__).resolve().parents[1] / "examples"
+if __package__:
+    from .offline_sample import EX
+else:
+    from offline_sample import EX
 
 
 class TestHost(unittest.TestCase):

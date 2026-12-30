@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Generate synthetic exports with `python examples/make_demo.py scratch/demo` before running the [offline examples](examples/README.md). The package now includes the generator in place of exported files.
+
 ## 0.6.0rc2
 
 Initial public preview of AEDT Bridge.

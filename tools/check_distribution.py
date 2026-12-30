@@ -3,6 +3,7 @@
 import json
 import subprocess
 import sys
+import tempfile
 from importlib.metadata import distribution
 from pathlib import Path
 
@@ -62,10 +63,18 @@ def main():
     jobs = sorted(examples.glob("*.json"))
     for job in jobs:
         run_cli("plan", job)
-    for name, count in (("offline", 3), ("q3d", 1)):
-        result = run_cli("verify", examples / f"{name}.json", examples / "evidence")
-        if (result["origin"], result["status"], len(result["checks"])) != ("offline", "passed", count):
-            raise RuntimeError(f"Unexpected verification result for {name}")
+    for member in package.files or ():
+        if ({"evidence", "tests", "validation"}.intersection(member.parts)
+                or member.suffix.lower() in {".aedt", ".csv", ".eig", ".emconvdata", ".log", ".jsonl"}):
+            raise RuntimeError("Unexpected data in the installed package")
+    with tempfile.TemporaryDirectory() as tmp:
+        demo = Path(tmp) / "demo"
+        subprocess.run([sys.executable, "-I", str(examples / "make_demo.py"), str(demo)],
+                       check=True, timeout=30)
+        for name, count in (("offline", 3), ("q3d", 1)):
+            result = run_cli("verify", examples / f"{name}.json", demo / "evidence")
+            if (result["origin"], result["status"], len(result["checks"])) != ("offline", "passed", count):
+                raise RuntimeError(f"Unexpected verification result for {name}")
     print(f"aedt-bridge {package.version}: checked the schema, skill, {len(jobs)} plans and two offline examples")
 
 

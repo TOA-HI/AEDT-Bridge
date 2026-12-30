@@ -7,7 +7,10 @@ import unittest
 from aedt_bridge import BridgeError, Job, Step, load_job, plan, verify
 from aedt_bridge.adapters.q3d import parse_matrix
 
-EX = Path(__file__).resolve().parents[1] / "examples"
+if __package__:
+    from .offline_sample import EX
+else:
+    from offline_sample import EX
 
 
 class TestPlans(unittest.TestCase):

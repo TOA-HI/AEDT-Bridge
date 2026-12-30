@@ -18,7 +18,8 @@ Clone the repository and [activate a virtual environment](docs/usage.md#quicksta
 ```sh
 python -m pip install -e .
 python -m unittest discover -s tests -v
-python -m aedt_bridge verify examples/offline.json examples/evidence
+python examples/make_demo.py scratch/check
+python -m aedt_bridge verify examples/offline.json scratch/check/evidence
 ```
 
 ## Pull requests
@@ -31,7 +32,11 @@ Keep each pull request focused on one change. Explain how to reproduce the origi
 
 Say whether you used live data, a replay or a mock. For live tests, use a disposable project you have permission to run and include the AEDT release and solver mode.
 
-Before committing, review `git diff --cached` and run `python tools/check_source.py`. It checks the Git index for common local paths, email addresses and solver files. To locate a flagged entry, use `git ls-files`. Check your commit identity and scan for secrets before pushing.
+## Before pushing
+
+Run `python tools/check_source.py` after staging the intended files. The check reads the Git index and reports entry numbers without printing sensitive content. Use `git ls-files` to locate an entry. Review `git diff --cached`, the outgoing commits and your Git identity.
+
+Generic tests and templates are welcome. Small, synthetic JSON inputs can go in `tests/fixtures/`. Create mock solver exports in a temporary directory. Keep solver files, local configuration, transcripts, measured results and test reports out of the repository. Run a secret scanner on the outgoing changes. A file deleted in a later commit can still be present in the history you push.
 
 <details>
 <summary>Testing the distribution</summary>

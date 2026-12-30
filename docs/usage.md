@@ -35,8 +35,11 @@ From the repository root, install the package, inspect a job plan and check the 
 ```sh
 python -m pip install .
 aedt-bridge plan examples/box_mesh.json
-aedt-bridge verify examples/offline.json examples/evidence
+python examples/make_demo.py scratch/demo
+aedt-bridge verify examples/offline.json scratch/demo/evidence
 ```
+
+The demo script creates synthetic exports in a new directory. It refuses to overwrite existing files. Keep the directory for the remaining examples, or use a fresh name throughout.
 
 The plan places `Coarse` before `Fine`. `verify` returns `"status": "passed"` and three checks covering an HFSS frequency history, a Q3D capacitance matrix and a CSV report.
 
@@ -46,7 +49,7 @@ You can run the same checks in Python.
 from aedt_bridge import load_job, verify
 
 job = load_job("examples/offline.json")
-result = verify(job, "examples/evidence")
+result = verify(job, "scratch/demo/evidence")
 for check in result["checks"]:
     print(check["step"], check["status"])
 ```
@@ -69,7 +72,7 @@ On Windows, `py -3` can select the Python interpreter. On Linux, use `python3` i
 Use `--json-out` to save a UTF-8 copy of a response without a byte order mark. The command also prints JSON to standard output.
 
 ```sh
-aedt-bridge verify examples/offline.json examples/evidence --json-out verdict.json
+aedt-bridge verify examples/offline.json scratch/demo/evidence --json-out verdict.json
 ```
 
 Choose a new filename in an existing private directory outside the job, review and evidence folders. Existing files are preserved. Failed checks also produce JSON. Windows PowerShell may write UTF-16 when redirecting output. The bridge reads UTF-8 and UTF-16 job files. To read older receipts in Python, use `json.loads(path.read_bytes())`.
@@ -83,16 +86,16 @@ If `submit` or `watch` exits with code 2 and `error.code=output_error`, check `a
 
 ### Set up a coding agent
 
-The wheel installs examples and the [agent skill](../skills/aedt-bridge/SKILL.md) under `share/aedt-bridge` in the Python environment. Copy the entire `skills/aedt-bridge` directory to the location your agent uses for skills, or provide `SKILL.md` with its references. Installation leaves agent settings unchanged.
+The wheel installs example job templates, a synthetic data generator and the [agent skill](../skills/aedt-bridge/SKILL.md) under `share/aedt-bridge` in the Python environment. Copy the entire `skills/aedt-bridge` directory to the location your agent uses for skills, or provide `SKILL.md` with its references. Installation leaves agent settings unchanged.
 
 Give the agent access to a trusted workspace on the solver host. For a first test, run the example below and ask the agent to find the existing job, check the exports and explain why the result needs review.
 
 ## Submit and continue later
 
-Start a 30-second replay and attach a watchdog. Use new output directories and receipt names if you repeat the example.
+Use the synthetic files created in the [quickstart](#quickstart) to start a 30-second replay and attach a watchdog. Use new output directories and receipt names if you repeat the example.
 
 ```sh
-aedt-bridge submit examples/offline.json --replay examples --out jobs/demo --replay-seconds 30 --interval-s 2 --quiet-s 8 --objective "Verify the three exports and check diagnostic coverage" --json-out demo-submit.json
+aedt-bridge submit examples/offline.json --replay scratch/demo --out jobs/demo --replay-seconds 30 --interval-s 2 --quiet-s 8 --objective "Verify the three exports and check diagnostic coverage" --json-out demo-submit.json
 aedt-bridge watch jobs/demo --out reviews/demo --timeout-s 90 --poll-s 2 --detach --json-out demo-watch.json
 ```
 
@@ -214,6 +217,8 @@ python3 -m aedt_bridge inspect inspect.json --out runs/inventory --exe "$ANSYSEM
 
 ## Python usage
 
+Create `scratch/demo` with the [quickstart](#quickstart) before running this example.
+
 ```python
 from pathlib import Path
 from aedt_bridge import load_job, plan, verify
@@ -222,13 +227,13 @@ from aedt_bridge.adapters.q3d import parse_matrix
 
 job = load_job("examples/offline.json")
 print(plan(job))
-result = verify(job, "examples/evidence")
+result = verify(job, "scratch/demo/evidence")
 assert result["status"] == "passed"
-nets, values_ff = parse_matrix(Path("examples/evidence/capacitor/matrix.csv"), job.steps[1])
+nets, values_ff = parse_matrix(Path("scratch/demo/evidence/capacitor/matrix.csv"), job.steps[1])
 print(nets, values_ff)
 
 # Reserve a fresh directory for each intentional submission.
-receipt = submit("examples/offline.json", "jobs/python-demo", replay="examples")
+receipt = submit("examples/offline.json", "jobs/python-demo", replay="scratch/demo")
 print(receipt["job_id"], status(receipt["directory"]))
 print(list_jobs("jobs"))
 print(report(receipt["directory"]))

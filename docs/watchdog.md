@@ -6,10 +6,11 @@ If you already have a completed job and just want to recheck it, use `audit`.
 
 ## Quick check
 
-From a checkout with AEDT Bridge installed, try a short offline replay. Use new names for the job, review directory and receipts each time.
+From a checkout with AEDT Bridge installed, try a short offline replay. Use new names for the example directory, job, review and receipts each time.
 
 ```sh
-aedt-bridge submit examples/offline.json --replay examples --out jobs/short --replay-seconds 8 --interval-s 1 --quiet-s 2 --json-out short-submit.json
+python examples/make_demo.py scratch/watchdog
+aedt-bridge submit examples/offline.json --replay scratch/watchdog --out jobs/short --replay-seconds 8 --interval-s 1 --quiet-s 2 --json-out short-submit.json
 aedt-bridge watch jobs/short --out reviews/short --timeout-s 30 --poll-s 1 --json-out short-watch.json
 aedt-bridge watch-status reviews/short
 aedt-bridge audit jobs/short

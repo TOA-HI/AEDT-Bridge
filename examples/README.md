@@ -1,14 +1,15 @@
 # Examples
 
-The examples use synthetic data. The live example creates a rectangular vacuum cavity from scratch. No AEDT project files or recorded runs are included.
+The offline examples generate synthetic inputs in a new directory. They require no AEDT installation. The live example creates a vacuum cavity from scratch.
 
 ## Offline examples
 
-Install AEDT Bridge and run these commands from the repository root.
+Install AEDT Bridge and run these commands from the repository root. Choose a fresh output directory when repeating the example.
 
 ```sh
-aedt-bridge verify examples/offline.json examples/evidence
-aedt-bridge verify examples/q3d.json examples/evidence
+python examples/make_demo.py scratch/example
+aedt-bridge verify examples/offline.json scratch/example/evidence
+aedt-bridge verify examples/q3d.json scratch/example/evidence
 aedt-bridge plan examples/box_mesh.json
 ```
 

@@ -17,7 +17,10 @@ if __package__:
 else:
     from detached_processes import track_children
 
-EX = Path(__file__).resolve().parents[1] / "examples"
+if __package__:
+    from .offline_sample import EX
+else:
+    from offline_sample import EX
 
 
 class Supervisor(unittest.TestCase):
